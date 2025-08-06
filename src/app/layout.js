@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import { DefaultSeo } from "next-seo";
 import SEO from "../../next-seo.config";
 import { MetaData } from "next";
+import Metrics from './metrics'
 
 const inter = Inter({ subsets: ["latin"] });
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"] });
@@ -18,6 +19,7 @@ export default function RootLayout({ children }) {
       <body>
         {/* <DefaultSeo {...SEO} /> */}
         {children}
+        <Metrics/>
       </body>
     </html>
   );
