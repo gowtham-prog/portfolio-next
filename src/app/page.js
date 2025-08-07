@@ -8,7 +8,7 @@ import Link from "next/link"
 
 
 import { Badge } from "./../components/ui/badge-cool"
-import { Github, Linkedin, Mail, Phone, Globe, Award, BookOpen, Code, MapPin, Calendar, ExternalLink, Briefcase, GraduationCap, User, ChevronDown, Sparkles } from 'lucide-react'
+import { Github, FileUser ,Linkedin, Mail, Phone, Globe, Award, BookOpen, Code, MapPin, Calendar, ExternalLink, Briefcase, GraduationCap, User, ChevronDown, Sparkles } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 export default function PortfolioIOS() {
@@ -21,10 +21,15 @@ export default function PortfolioIOS() {
   }, [])
 
   const scrollToSection = (sectionId) => {
-    document.getElementById(sectionId)?.scrollIntoView({ 
-      behavior: 'smooth',
-      block: 'start'
-    })
+    const element = document.getElementById(sectionId);
+    if (element) {
+      const top = element.getBoundingClientRect().top + window.scrollY;
+      const offset = window.innerHeight * 0.1; // Adjust offset as needed
+      window.scrollTo({
+        top: top - offset,
+        behavior: 'smooth',
+      });
+    }
   }
 
   return (
@@ -69,7 +74,7 @@ export default function PortfolioIOS() {
               <div className="flex items-center justify-center gap-2">
                 <Badge variant="dot" size="lg" className="font-sf-text">
                   <Sparkles className="w-3 h-3 mr-1.5" />
-                  Full Stack Engineer
+                  Full Stack Developer
                 </Badge>
               </div>
               <p className="text-lg font-sf-text font-light text-gray-600 dark:text-gray-400 max-w-lg mx-auto">
@@ -97,6 +102,13 @@ export default function PortfolioIOS() {
                   GitHub
                 </Button>
               </Link>
+              
+              <Link href="https://drive.google.com/file/d/1CPL08QPt5rVvzEs9Rq7XmqMLCj9TX6Z2/view" target="_blank">
+                <Button variant="ghost" size="sm" className="font-sf-text text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100">
+                  <FileUser className="w-4 h-4 mr-2" />
+                  Resume
+                </Button>
+              </Link>
             </div>
           </div>
 
@@ -114,7 +126,7 @@ export default function PortfolioIOS() {
         {/* Experience Section */}
         <section id="experience" className="space-y-12">
           <div className="text-center space-y-3">
-            <h2 className="text-2xl font-sf-pro font-light text-gray-900 dark:text-gray-100">Experience</h2>
+            <h2 className="text-2xl font-sf-pro font-light text-gray-900 dark:text-gray-100">Experience & Projects</h2>
             <div className="w-12 h-px bg-gray-300 dark:bg-gray-700 mx-auto" />
           </div>
 
@@ -125,22 +137,34 @@ export default function PortfolioIOS() {
                   <div className="flex items-start justify-between">
                     <div className="space-y-2">
                       <CardTitle className="text-lg font-sf-pro font-medium text-gray-900 dark:text-gray-100">
-                        Full Stack Engineer
+                        Full Stack Developer
                       </CardTitle>
                       <CardDescription className="font-sf-text text-gray-600 dark:text-gray-400">
                         TryOn Labs • Jul 2023 – Present
                       </CardDescription>
                     </div>
-                    <Badge variant="success" size="sm" className="font-sf-text">
+                    {/* <Badge variant="success" size="sm" className="font-sf-text">
                       Current
-                    </Badge>
+                    </Badge> */}
+                    <Link href="https://playground.tryonlabs.ai/" target="_blank">
+                      <Button variant="ghost" size="sm" className="opacity-0 group-hover:opacity-100 transition-opacity">
+                        <ExternalLink className="w-4 h-4" />
+                      </Button>
+                    </Link>
+
                   </div>
                 </CardHeader>
                 <CardContent className="pt-0">
                   <ul className="space-y-2 text-sm font-sf-text text-gray-700 dark:text-gray-300">
-                    <li>• Engineered scalable web components for AI-powered fashion platforms</li>
-                    <li>• Built 30+ RESTful APIs and 20+ reusable UI components</li>
-                    <li>• Integrated payment systems and developed secure web applications</li>
+                    <li>
+                      • Engineered and launched scalable web components within Playground By TryOnLabs and TryOn AI projects
+                    </li>
+                    <li>
+                      • Integrated the Cashfree payment gateway singlehandedly, ensuring seamless payment processing.
+                    </li>
+                    <li>
+                      • Leveraged Django, React, Shopify API, Docker, and AWS EC2 to develop secure, scalable web applications
+                    </li>
                   </ul>
                 </CardContent>
               </Card>
@@ -158,16 +182,22 @@ export default function PortfolioIOS() {
                         VideoIt • Jul 2024 – Nov 2024
                       </CardDescription>
                     </div>
-                    <Badge variant="warning" size="sm" className="font-sf-text">
+                    {/* <Badge variant="warning" size="sm" className="font-sf-text">
                       Freelance
-                    </Badge>
+                    </Badge> */}
+                    <Link href="https://videoit.io" target="_blank">
+                      <Button variant="ghost" size="sm" className="opacity-0 group-hover:opacity-100 transition-opacity">
+                        <ExternalLink className="w-4 h-4" />
+                      </Button>
+                    </Link>
                   </div>
                 </CardHeader>
                 <CardContent className="pt-0">
                   <ul className="space-y-2 text-sm font-sf-text text-gray-700 dark:text-gray-300">
-                    <li>• Developed Shopify-based video shopping platform</li>
-                    <li>• Enhanced streaming performance with HLS integration</li>
-                    <li>• Improved user experience through optimized animations</li>
+                    <li>• Constructed and optimized a Shopify-based video shopping platform</li>
+                    <li>• Enhanced video streaming performance by through HLS (HTTP Live Streaming) integration</li>
+                    {/* <li>• Revamped website animations and transitions for a more fluid shopping experience</li> */}
+                    <li>• Leveraged Liquid, Shopify API, JavaScript, and CSS to customize themes</li>
                   </ul>
                 </CardContent>
               </Card>
@@ -182,21 +212,65 @@ export default function PortfolioIOS() {
                         Vue/Nuxt Developer
                       </CardTitle>
                       <CardDescription className="font-sf-text text-gray-600 dark:text-gray-400">
-                        Gawx.ai • Jan 2025 – Present
+                        Gawx.ai • Jan 2025 – Mar 2025
                       </CardDescription>
                     </div>
-                    <Badge variant="info" size="sm" className="font-sf-text">
-                      Active
-                    </Badge>
+                    {/* <Badge variant="warning" size="sm" className="font-sf-text">
+                      Freelance
+                    </Badge> */}
+                    <Link href="https://gawx.ai/" target="_blank">
+                      <Button variant="ghost" size="sm" className="opacity-0 group-hover:opacity-100 transition-opacity">
+                        <ExternalLink className="w-4 h-4" />
+                      </Button>
+                    </Link>
                   </div>
                 </CardHeader>
                 <CardContent className="pt-0">
                   <ul className="space-y-2 text-sm font-sf-text text-gray-700 dark:text-gray-300">
-                    <li>• Building AI-powered data cleaning platform</li>
-                    <li>• Developing minimalistic Vue/Nuxt applications</li>
+                    <li>• Built Gawx AI, empowering data scientists to work smarter, faster, and with less friction</li>
+                    {/* <li>• Constructing minimalistic Vue/Nuxt-based data cleaning platform</li> */}
+                    <li>• Designed initial MVP for <Link href="https://poc.gawx.ai/" target="_blank"><span className="underline">poc.gawx.ai</span></Link> with dynamic charts and analytics tables to visualize structured datasets</li>
+                    <li>• Leveraged Vue, Nuxt, JavaScript, and CSS to optimize user experience</li>
+                    
                   </ul>
                 </CardContent>
               </Card>
+            </div>
+
+            <div className="group">
+              <Card className="border-gray-200/60 dark:border-gray-800/60 bg-white/60 dark:bg-gray-900/60 hover:bg-white dark:hover:bg-gray-900 transition-all duration-500">
+                <CardHeader className="pb-4">
+                  <div className="flex items-start justify-between">
+                    <div className="space-y-2">
+                      <CardTitle className="text-lg font-sf-pro font-medium text-gray-900 dark:text-gray-100">
+                        Backend Developer
+                      </CardTitle>
+                      <CardDescription className="font-sf-text text-gray-600 dark:text-gray-400">
+                        Bryckel.ai – Real Estate Platform • May 2025 – July 2025
+                      </CardDescription>
+                    </div>
+                    {/* <Badge variant="warning" size="sm" className="font-sf-text">
+                      Freelance
+                    </Badge> */}
+                    <Link href="https://bryckel.ai/" target="_blank">
+                      <Button variant="ghost" size="sm" className="opacity-0 group-hover:opacity-100 transition-opacity">
+                        <ExternalLink className="w-4 h-4" />
+                      </Button>
+                    </Link>
+                  </div>
+                </CardHeader>
+                
+
+                <CardContent className="pt-0">
+                  <ul className="space-y-2 text-sm font-sf-text text-gray-700 dark:text-gray-300">
+<li>• Backend Developer for an AI-driven document intelligence platform enabling automated lease abstraction, audits, and due diligence.</li>
+                    <li>• Engineered a Role-Based Access Control (RBAC) system, decreasing privilege escalation incidents and
+improving data security.</li>
+                    <li>• Engineered a scalable data pipeline integrating the Rent Manager 12 API to synchronize listings and leases.</li>
+                  </ul>
+                </CardContent>
+              </Card>
+            
             </div>
           </div>
         </section>
@@ -217,7 +291,13 @@ export default function PortfolioIOS() {
                       Languages
                     </h3>
                     <div className="flex flex-wrap gap-2">
-                      {["Python", "JavaScript", "C++", "HTML5", "CSS"].map((skill, index) => (
+                      {[
+                        "Python",
+                        "JavaScript",
+                        "TypeScript",
+                        "C++",
+                        "SQL"
+                      ].map((skill, index) => (
                         <Badge 
                           key={skill} 
                           variant={index % 2 === 0 ? "default" : "purple"} 
@@ -235,7 +315,16 @@ export default function PortfolioIOS() {
                       Frameworks
                     </h3>
                     <div className="flex flex-wrap gap-2">
-                      {["Django", "React", "Next.js", "Vue.js", "Node.js", "Redux"].map((skill, index) => (
+                      {[
+                        "Django",
+                        "React.js",
+                        "Next.js",
+                        "Vue.js",
+                        "Node.js",
+                        "Express.js",
+                        "Redux",
+                        "TailwindCSS"
+                      ].map((skill, index) => (
                         <Badge 
                           key={skill} 
                           variant={index % 3 === 0 ? "success" : index % 3 === 1 ? "info" : "purple"} 
@@ -253,7 +342,20 @@ export default function PortfolioIOS() {
                       Tools
                     </h3>
                     <div className="flex flex-wrap gap-2">
-                      {["AWS", "Docker", "Git", "Shopify", "Linux", "Postman"].map((skill, index) => (
+                      {[
+                        "Docker",
+                        "Git",
+                        "AWS",
+                        "CI/CD",
+                        "NGINX",
+                        "PM2",
+                        "Redis",
+                        "Celery",
+                        "Postman",
+                        "JWT",
+                        "OAuth 2.0",
+                        "Azure DevOps"
+                      ].map((skill, index) => (
                         <Badge 
                           key={skill} 
                           variant={index % 2 === 0 ? "glass" : "minimal"} 
@@ -272,7 +374,7 @@ export default function PortfolioIOS() {
         </section>
 
         {/* Projects Section */}
-        <section id="projects" className="space-y-12">
+        {/* <section id="projects" className="space-y-12">
           <div className="text-center space-y-3">
             <h2 className="text-2xl font-sf-pro font-light text-gray-900 dark:text-gray-100">Projects</h2>
             <div className="w-12 h-px bg-gray-300 dark:bg-gray-700 mx-auto" />
@@ -407,7 +509,7 @@ export default function PortfolioIOS() {
               </CardContent>
             </Card>
           </div>
-        </section>
+        </section> */}
 
         {/* Education & Certifications */}
         <section id="education" className="space-y-12">
@@ -491,7 +593,7 @@ export default function PortfolioIOS() {
         <div className="container mx-auto px-6 py-12">
           <div className="text-center space-y-4">
             <p className="text-sm font-sf-text text-gray-500 dark:text-gray-500">
-              © {new Date().getFullYear()} Gowthamkumar Vulluri
+              © {new Date().getFullYear()} Gowtham Kumar Vulluri
             </p>
           </div>
         </div>
