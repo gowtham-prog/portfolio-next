@@ -1,30 +1,31 @@
-import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
-import { cva } from "class-variance-authority";
-
+import { cva } from "class-variance-authority"
 import { cn } from "@/lib/utils"
+import { forwardRef } from "react"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl text-sm font-medium transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 active:scale-95",
   {
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow hover:bg-primary/90",
+          "bg-blue-500 text-white shadow-sm hover:bg-blue-600 hover:shadow-md active:bg-blue-700",
         destructive:
-          "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
+          "bg-red-500 text-white shadow-sm hover:bg-red-600 hover:shadow-md active:bg-red-700",
         outline:
-          "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
+          "border border-gray-200/60 bg-white/80 text-gray-700 shadow-sm hover:bg-gray-50 hover:shadow-md backdrop-blur-sm dark:border-gray-700/60 dark:bg-gray-900/80 dark:text-gray-300 dark:hover:bg-gray-800",
         secondary:
-          "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+          "bg-gray-100/80 text-gray-700 shadow-sm hover:bg-gray-200/80 hover:shadow-md backdrop-blur-sm dark:bg-gray-800/80 dark:text-gray-300 dark:hover:bg-gray-700/80",
+        ghost: 
+          "text-gray-700 hover:bg-gray-100/60 active:bg-gray-200/60 dark:text-gray-300 dark:hover:bg-gray-800/60 dark:active:bg-gray-700/60",
+        link: 
+          "text-blue-500 underline-offset-4 hover:underline hover:text-blue-600 active:text-blue-700",
       },
       size: {
-        default: "h-9 px-4 py-2",
-        sm: "h-8 rounded-md px-3 text-xs",
-        lg: "h-10 rounded-md px-8",
-        icon: "h-9 w-9",
+        default: "h-11 px-6 py-2.5",
+        sm: "h-9 rounded-xl px-4 text-xs",
+        lg: "h-12 rounded-2xl px-8 text-base",
+        icon: "h-11 w-11",
       },
     },
     defaultVariants: {
@@ -34,14 +35,15 @@ const buttonVariants = cva(
   }
 )
 
-const Button = React.forwardRef(({ className, variant, size, asChild = false, ...props }, ref) => {
+const Button = forwardRef(({ className, variant, size, asChild = false, ...props }, ref) => {
   const Comp = asChild ? Slot : "button"
   return (
-    (<Comp
+    <Comp
       className={cn(buttonVariants({ variant, size, className }))}
       ref={ref}
-      {...props} />)
-  );
+      {...props}
+    />
+  )
 })
 Button.displayName = "Button"
 
