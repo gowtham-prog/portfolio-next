@@ -11,9 +11,9 @@ export const size = {
 export const contentType = 'image/png'
 
 export default async function Image() {
-    const interSemiBold = await readFile(
-        join(process.cwd(), 'assets/Inter-SemiBold.ttf')
-    )
+    // const interSemiBold = await readFile(
+    //     join(process.cwd(), 'assets/Inter-SemiBold.ttf')
+    // )
 
     return new ImageResponse(
         (
@@ -34,14 +34,14 @@ export default async function Image() {
         {
 
             ...size,
-            fonts: [
-                {
-                    name: 'Inter',
-                    data: interSemiBold,
-                    style: 'normal',
-                    weight: 400,
-                },
-            ],
+            // fonts: [
+            //     {
+            //         name: 'Inter',
+            //         data: interSemiBold,
+            //         style: 'normal',
+            //         weight: 400,
+            //     },
+            // ],
         }
     )
 }
