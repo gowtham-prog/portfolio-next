@@ -28,7 +28,7 @@ export default async function Image() {
                     justifyContent: 'center',
                 }}
             >
-                Gowtham Kumar Vulluri's Portfolio - Full Stack Developer
+                Gowtham Kumar Vulluri&apos;s Portfolio - Full Stack Developer
             </div>
         ),
         {
